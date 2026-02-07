@@ -1,0 +1,417 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;700&family=Noto+Sans+Devanagari:wght@700;900&display=swap');
+
+:root {
+  --color-yellow: #FFC107;
+  --color-black: #121212;
+  --color-pink: #FF4081;
+  --color-teal: #00BFA5;
+  --color-red: #D50000;
+  --color-offwhite: #F5F5F5;
+  --color-paper: #FDFBF0;
+
+  --font-primary: 'Bungee', cursive;
+  --font-secondary: 'Inter', sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', sans-serif;
+
+  --shadow-sticker: 5px 5px 0px var(--color-black);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-black);
+  font-family: var(--font-secondary);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-primary);
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+/* Texture Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.sticker {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background-color: var(--color-yellow);
+  border: 4px solid var(--color-black);
+  box-shadow: var(--shadow-sticker);
+  font-family: var(--font-primary);
+  text-decoration: none;
+  color: var(--color-black);
+  transition: all 0.1s ease;
+  cursor: pointer;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.sticker:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--color-black);
+}
+
+.sticker-white {
+  background-color: white;
+  color: var(--color-black);
+}
+
+.sticker-pink {
+  background-color: var(--color-pink);
+  color: white;
+}
+
+.sticker-teal {
+  background-color: var(--color-teal);
+  color: white;
+}
+
+.sticker-red {
+  background-color: var(--color-red);
+  color: white;
+}
+
+.sticker-black {
+  background-color: var(--color-black);
+  color: white;
+}
+
+.hindi {
+  font-family: var(--font-hindi);
+}
+
+.jitter:hover {
+  animation: jitter 0.2s infinite;
+}
+
+@keyframes jitter {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(1px, -1px);
+  }
+
+  50% {
+    transform: translate(-1px, 1px);
+  }
+
+  75% {
+    transform: translate(1px, 1px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+section {
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.hero {
+  background-color: var(--color-yellow);
+  border-bottom: 8px solid var(--color-black);
+}
+
+.collage-item {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.1));
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 3rem !important;
+  }
+
+  h2 {
+    font-size: 2.5rem !important;
+  }
+
+  section {
+    padding: 2rem 1rem;
+    min-height: auto !important;
+    justify-content: flex-start !important;
+    /* Fix top cropping for tall content */
+    padding-top: 6rem !important;
+    /* Ensure navbar clearance if needed */
+  }
+
+  .mobile-hide {
+    display: none !important;
+  }
+
+  .mobile-column {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+
+  .hero {
+    min-height: 100vh !important;
+    padding-top: 8rem !important;
+    /* Extra padding for Hero start */
+  }
+
+  .hero-title-1 {
+    font-size: 2.5rem !important;
+    margin-left: 0 !important;
+    margin-top: 1rem !important;
+    text-align: center !important;
+    width: 100%;
+  }
+
+  .hero-title-1 br {
+    display: none;
+  }
+
+  .hero-title-1 span {
+    margin-left: -0.3rem !important;
+    /* Adjust spacing since it's one line now */
+  }
+
+  .hero-title-2 {
+    font-size: 3.7rem !important;
+    margin-right: 0 !important;
+    margin-top: 1rem !important;
+    /* Check negative margin */
+    text-align: center !important;
+    width: 100%;
+  }
+
+  .hero-text-container {
+    margin-top: 7rem !important;
+    /* Increased from 2rem to 6rem */
+    padding-bottom: 8rem;
+  }
+
+  .hero-manifesto {
+    font-size: 1.1rem;
+    max-width: 90%;
+    box-shadow: 4px 4px 0px black;
+  }
+
+  .hero-cta-container {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .parallax-item {
+    display: none !important;
+  }
+
+  .mobile-sticker-1 {
+    display: block !important;
+    top: 75% !important;
+    left: auto !important;
+    right: 5% !important;
+    transform: rotate(10deg) !important;
+    z-index: 20 !important;
+  }
+
+  .mobile-sticker-2 {
+    display: block !important;
+    top: 33% !important;
+    left: 10% !important;
+    right: auto !important;
+    transform: rotate(-10deg) !important;
+    z-index: 20 !important;
+  }
+
+  .tape-container {
+    bottom: 72px !important;
+    height: 52px !important;
+  }
+
+  .tape-text {
+    font-size: 1.2rem !important;
+  }
+
+  .footer-title {
+    font-size: 2.5rem !important;
+  }
+
+  .footer-bg-text {
+    font-size: 10vw !important;
+    /* Reduced to ensure it fits */
+    top: auto !important;
+    bottom: 3px !important;
+    /* Slightly up from bottom edge */
+    transform: translateX(-50%) !important;
+    white-space: nowrap !important;
+    text-align: center;
+    width: 100%;
+    opacity: 0.3;
+  }
+
+  .footer-cta-buttons {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .story-title {
+    font-size: 2.5rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  section.split {
+    padding: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .split-title {
+    font-size: 3rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .social-title {
+    font-size: 2rem !important;
+    margin-bottom: 2rem !important;
+  }
+}
+
+.hero-text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4rem;
+  padding-bottom: 16rem;
+}
+
+.hero-manifesto {
+  font-size: 1.5rem;
+  font-weight: 900;
+  max-width: 600px;
+  margin-bottom: 3rem;
+  background-color: white;
+  padding: 1rem;
+  border: 3px solid black;
+  box-shadow: 8px 8px 0px black;
+  transform: rotate(-1deg);
+}
+
+.hero-cta-container {
+  display: flex;
+  gap: 2rem;
+}
+
+.hero-title-1 {
+  font-size: clamp(4rem, 15vw, 10rem);
+  text-align: left;
+  margin-left: 5vw;
+}
+
+.hero-title-2 {
+  font-size: clamp(4rem, 15vw, 10rem);
+  text-align: right;
+  margin-right: 5vw;
+  margin-top: -2rem;
+}
+
+.tape-container {
+  position: absolute;
+  bottom: 80px;
+  left: -10%;
+  width: 120%;
+  height: 60px;
+  background-color: var(--color-black);
+  color: var(--color-yellow);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  transform: rotate(-2deg);
+  z-index: 5;
+}
+
+.tape-text {
+  white-space: nowrap;
+  font-size: 2rem;
+  font-weight: 900;
+  font-family: var(--font-primary);
+}
+
+.footer-section {
+  background-color: var(--color-black);
+  color: white;
+  padding: 10rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-title {
+  font-size: 5rem;
+  margin-bottom: 2rem;
+}
+
+.footer-cta-buttons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer-bg-text {
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 8rem;
+  font-weight: 900;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.05));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.story-title {
+  font-size: 4rem;
+  margin-bottom: 4rem;
+  color: var(--color-yellow);
+}
+
+.split-title {
+  font-size: 5rem;
+}
+
+.social-title {
+  font-size: 3rem;
+  margin-bottom: 4rem;
+}
+
+@media (max-width: 768px) {
+  .footer-section {
+    padding: 6rem 1rem;
+  }
+}
